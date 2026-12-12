@@ -45,7 +45,7 @@ final class ReplayCommand {
 	 * [--fresh-ids]
 	 * : Give each event a new id, like a manual resend from the FastSpring app.
 	 *
-	 * [--url=<url>]
+	 * [--endpoint=<url>]
 	 * : Post to this URL instead of the site's own webhook URL.
 	 *
 	 * [--in-process]
@@ -114,7 +114,8 @@ final class ReplayCommand {
 			return;
 		}
 
-		$url      = $assoc_args['url'] ?? rest_url( Plugin::REST_NAMESPACE . WebhookController::ROUTE );
+		// Not --url: WP-CLI reserves that name for the site to load.
+		$url      = $assoc_args['endpoint'] ?? rest_url( Plugin::REST_NAMESPACE . WebhookController::ROUTE );
 		$response = wp_remote_post(
 			$url,
 			array(

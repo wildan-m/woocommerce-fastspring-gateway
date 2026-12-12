@@ -144,8 +144,8 @@ Refunds are issued in FastSpring, by hand, through the API or by chargeback auto
 - `wp fsg replay <file> [--order=<id>]` signs a webhook body with the configured secret and
   posts it to the site's webhook endpoint. `{{order_id}}`, `{{order_key}}` and
   `{{item_N}}` in the file are filled from the order. `--fresh-ids` gives events new ids,
-  like a manual resend; `--in-process` dispatches without HTTP; `--print` only prints the
-  signed request.
+  like a manual resend; `--endpoint=<url>` posts somewhere else; `--in-process` dispatches
+  without HTTP; `--print` only prints the signed request.
 
 ## Local check in WordPress Playground
 
