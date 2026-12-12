@@ -6,6 +6,19 @@ record. FastSpring takes the payment in its popup checkout, on top of the WooCom
 checkout page, and calculates and collects the tax. WooCommerce keeps the catalogue and
 the orders and delivers the downloads.
 
+## Walkthrough
+
+![Walkthrough of the FastSpring gateway: the settings and their storefront check, a licence product, the Checkout block with the FastSpring payment option, orders completed by webhook, the FastSpring order box, a refund from a FastSpring return, a payment recovered with Check with FastSpring, and the customer's downloads and tax](docs/fastspring-gateway-walkthrough.gif)
+
+The recording runs in the WordPress Playground store described below. It shows the gateway
+settings and the refusal of a malformed storefront, a licence product and the Checkout block
+with the coupon applied, then the orders FastSpring completed: the FastSpring box with the
+webhook events, a FastSpring return recorded as a WooCommerce refund, and a payment recorded
+through Check with FastSpring when no webhook arrived. It ends on the customer's side, where
+the refunded licence no longer downloads and the order shows the tax FastSpring collected.
+The popup itself needs a real FastSpring storefront and is not shown. Every person, order and
+address in it is fictional test data.
+
 ## Payment flow
 
 1. The shopper places the order on the classic checkout or the Checkout block. WooCommerce
