@@ -16,6 +16,7 @@ use RuntimeException;
 use Throwable;
 use WC_Order;
 use WC_Order_Item;
+use WC_Order_Item_Product;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,7 +43,11 @@ final class RefundRecorder {
 	public const NOT_THIS_ORDER    = 'not_this_order';
 	public const NEEDS_REVIEW      = 'needs_review';
 
-	public function __construct( private Logger $logger ) {}
+	private DownloadAccess $downloads;
+
+	public function __construct( private Logger $logger, ?DownloadAccess $downloads = null ) {
+		$this->downloads = $downloads ?? new WcDownloadAccess();
+	}
 
 	/**
 	 * Records a return on its WooCommerce order.
@@ -133,13 +138,14 @@ final class RefundRecorder {
 		}
 
 		$reason = Arr::string( $fs_return, 'reason' );
+		$lines  = $this->line_items( $order, $fs_return, $wc_amount, $wc_decimals );
 		$refund = wc_create_refund(
 			array(
 				'order_id'       => $order->get_id(),
 				'amount'         => Money::format( $wc_amount, $wc_decimals ),
 				/* translators: 1: "return" or "chargeback", 2: FastSpring reference. */
 				'reason'         => sprintf( __( 'FastSpring %1$s %2$s', 'woocommerce-fastspring-gateway' ), $label, $reference ) . ( '' !== $reason ? ': ' . $reason : '' ),
-				'line_items'     => $this->line_items( $order, $fs_return, $wc_amount, $wc_decimals ),
+				'line_items'     => $lines,
 				// FastSpring has already paid the buyer back; WooCommerce only records it.
 				'refund_payment' => false,
 				'restock_items'  => false,
@@ -150,6 +156,7 @@ final class RefundRecorder {
 		}
 		$refund->update_meta_data( OrderMeta::REFUND_RETURN_ID, $return_id );
 		$refund->save();
+		$this->revoke_variation_downloads( $order, $lines );
 
 		// wc_create_refund() saved its own copy of the order (its status may now be
 		// "refunded"), so continue on a fresh copy rather than overwrite it.
@@ -365,6 +372,23 @@ final class RefundRecorder {
 			);
 		}
 		return $lines;
+	}
+
+	/**
+	 * wc_create_refund() removes the download access of refunded lines by looking the
+	 * permissions up under the line's parent product id. Permissions for a variation
+	 * (such as a desktop or web licence) are stored under the variation id, so they
+	 * survive the refund unless they are removed here.
+	 *
+	 * @param WC_Order                $order Order.
+	 * @param array<int, array<mixed>> $lines Refunded lines by item id.
+	 */
+	private function revoke_variation_downloads( WC_Order $order, array $lines ): void {
+		foreach ( $order->get_items( 'line_item' ) as $item ) {
+			if ( isset( $lines[ $item->get_id() ] ) && $item instanceof WC_Order_Item_Product && $item->get_variation_id() > 0 ) {
+				$this->downloads->revoke( $order->get_id(), $item->get_variation_id() );
+			}
+		}
 	}
 
 	/**

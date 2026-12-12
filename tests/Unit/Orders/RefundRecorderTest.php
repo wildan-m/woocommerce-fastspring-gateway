@@ -11,9 +11,11 @@ namespace Kernfield\FastSpringGateway\Tests\Unit\Orders;
 
 use Kernfield\FastSpringGateway\Orders\OrderMeta;
 use Kernfield\FastSpringGateway\Orders\RefundRecorder;
+use Kernfield\FastSpringGateway\Tests\Support\FakeDownloadAccess;
 use Kernfield\FastSpringGateway\Tests\Unit\TestCase;
 use RuntimeException;
 use WC_Order;
+use WC_Order_Item_Product;
 use WC_Order_Refund;
 
 final class RefundRecorderTest extends TestCase {
@@ -164,6 +166,32 @@ final class RefundRecorderTest extends TestCase {
 
 		$amounts = array_map( static fn ( WC_Order_Refund $refund ): string => $refund->get_amount(), $order->refunds );
 		$this->assertSame( array( '33.33', '33.34' ), $amounts );
+	}
+
+	public function test_refunded_licence_variation_loses_its_downloads(): void {
+		// WooCommerce revokes by parent product id, which misses variation permissions.
+		$order = $this->paid_order();
+		$order->items['line_item'] = array();
+		$order->add_item( new WC_Order_Item_Product( self::ITEM_1, 'Orlen Sans - Desktop licence', 1, '49.00', 211 ) );
+		$order->add_item( new WC_Order_Item_Product( self::ITEM_2, 'Tessary Serif - Web licence', 1, '89.00', 222 ) );
+		$downloads = new FakeDownloadAccess();
+
+		( new RefundRecorder( $this->logger(), $downloads ) )->record( $order, $this->fs_return( $order ) );
+
+		$this->assertSame( array( array( 'order' => self::ORDER_ID, 'product' => 222 ) ), $downloads->revoked );
+	}
+
+	public function test_partly_refunded_variation_keeps_its_downloads(): void {
+		$order = $this->paid_order();
+		$order->items['line_item'] = array();
+		$order->add_item( new WC_Order_Item_Product( self::ITEM_2, 'Tessary Serif - Web licence', 1, '138.00', 222 ) );
+		$downloads = new FakeDownloadAccess();
+		$data      = $this->fs_return( $order );
+
+		$data['items'][0]['refundType'] = 'Partial Refund';
+		( new RefundRecorder( $this->logger(), $downloads ) )->record( $order, $data );
+
+		$this->assertSame( array(), $downloads->revoked );
 	}
 
 	public function test_partly_refunded_item_keeps_its_downloads(): void {

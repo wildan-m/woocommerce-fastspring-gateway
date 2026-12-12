@@ -10,14 +10,16 @@ declare( strict_types=1 );
 namespace Kernfield\FastSpringGateway\Tests\Support;
 
 use WC_Order;
+use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WP_Error;
 
 /**
  * Backs wc_get_order(), wc_get_orders() and wc_create_refund() in tests, with the
  * rules of the real functions that the plugin depends on: the refund amount must
- * not exceed what is left, refunded line items lose their downloads, and a full
- * refund marks the order refunded.
+ * not exceed what is left, refunded line items of simple products lose their
+ * downloads (variations keep them, as in WooCommerce), and a full refund marks the
+ * order refunded.
  */
 final class Store {
 
@@ -79,6 +81,12 @@ final class Store {
 
 		$order->refunds[] = $refund;
 		foreach ( array_keys( $lines ) as $item_id ) {
+			$item = $order->items['line_item'][ (int) $item_id ] ?? null;
+			// WooCommerce looks the permissions up by parent product id, which misses the
+			// permissions of a variation (stored under the variation id).
+			if ( $item instanceof WC_Order_Item_Product && $item->get_variation_id() > 0 ) {
+				continue;
+			}
 			$order->revoked_downloads[] = (int) $item_id;
 		}
 		if ( $remaining - $amount <= 0.000001 ) {

@@ -157,8 +157,12 @@ class WC_Order_Item {
 
 class WC_Order_Item_Product extends WC_Order_Item {
 
-	public function __construct( int $id, string $name, int $quantity, string $total ) {
+	public function __construct( int $id, string $name, int $quantity, string $total, private int $variation_id = 0 ) {
 		parent::__construct( $id, $name, $quantity, $total, 'line_item' );
+	}
+
+	public function get_variation_id(): int {
+		return $this->variation_id;
 	}
 }
 

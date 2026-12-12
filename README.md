@@ -125,8 +125,10 @@ Refunds are issued in FastSpring, by hand, through the API or by chargeback auto
   applied to the order total. FastSpring's amounts include tax and the WooCommerce total
   does not. A return of everything left refunds the rest of the order, and running totals
   keep a series of partial refunds from drifting by a cent.
-- Lines that FastSpring marks `Full Refund` are listed on the WooCommerce refund, which
-  removes their download access. Lines that are only partly refunded keep their downloads.
+- Lines that FastSpring marks `Full Refund` are listed on the WooCommerce refund and lose
+  their download access. WooCommerce looks the access up under the parent product, which
+  misses licence variations, so the plugin removes theirs itself. Lines that are only
+  partly refunded keep their downloads.
 - Each return id is stored on the refund and on the order, so a redelivered return never
   refunds twice.
 
