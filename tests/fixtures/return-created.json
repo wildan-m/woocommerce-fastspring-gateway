@@ -1,0 +1,78 @@
+{
+    "events": [
+        {
+            "id": "Kf8pW2sNe5QaT7yLc3HmVb",
+            "processed": false,
+            "created": 1797077232770,
+            "type": "return.created",
+            "live": false,
+            "data": {
+                "return": "KFret9Lb4Wc7Nq2Ty5Zx8a",
+                "reference": "KER261212-4410-71027R",
+                "completed": true,
+                "changed": 1797077232601,
+                "live": false,
+                "account": "KFacct5Hn8Qw2Zr7Ty4Ue1",
+                "currency": "USD",
+                "payoutCurrency": "USD",
+                "totalReturn": 96.12,
+                "totalReturnDisplay": "$96.12",
+                "tax": 7.12,
+                "taxDisplay": "$7.12",
+                "subtotal": 89.0,
+                "subtotalDisplay": "$89.00",
+                "payment": {
+                    "type": "test",
+                    "cardEnding": "4242"
+                },
+                "reason": "Wrong licence type",
+                "note": "Test Customer 1 asked to swap the web licence for a desktop licence.",
+                "type": "RETURN",
+                "refundPerformerType": "sellerApp",
+                "refundSourceComponent": "refund",
+                "original": {
+                    "id": "KFq7Tm2xNc4RbW9sLe6vYd",
+                    "order": "KFq7Tm2xNc4RbW9sLe6vYd",
+                    "reference": "KER261212-4410-62193",
+                    "account": "KFacct5Hn8Qw2Zr7Ty4Ue1",
+                    "currency": "USD",
+                    "payoutCurrency": "USD",
+                    "total": 149.04,
+                    "tax": 11.04,
+                    "subtotal": 138.0,
+                    "tags": {
+                        "wc_order_id": "{{order_id}}",
+                        "wc_order_key": "{{order_key}}",
+                        "wc_site": "kernfield.test"
+                    },
+                    "notes": []
+                },
+                "customer": {
+                    "first": "Test",
+                    "last": "Customer 1",
+                    "email": "customer1@kernfield.test",
+                    "company": null,
+                    "phone": null,
+                    "subscribed": false
+                },
+                "items": [
+                    {
+                        "product": "font-licence",
+                        "quantity": 1,
+                        "display": "Tessary Serif – Web licence",
+                        "sku": null,
+                        "refundType": "Full Refund",
+                        "subtotal": 89.0,
+                        "subtotalDisplay": "$89.00",
+                        "attributes": {
+                            "wc_order_id": "{{order_id}}",
+                            "wc_order_key": "{{order_key}}",
+                            "wc_item_id": "{{item_2}}"
+                        }
+                    }
+                ],
+                "refundPerformer": "support@kernfield.test"
+            }
+        }
+    ]
+}

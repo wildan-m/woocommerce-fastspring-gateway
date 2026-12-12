@@ -1,0 +1,93 @@
+{
+    "events": [
+        {
+            "id": "Kf3vR8tYq2LmN6wXc1BzDa",
+            "processed": false,
+            "created": 1797066432150,
+            "type": "order.completed",
+            "live": false,
+            "data": {
+                "order": "KFq7Tm2xNc4RbW9sLe6vYd",
+                "id": "KFq7Tm2xNc4RbW9sLe6vYd",
+                "reference": "KER261212-4410-62193",
+                "buyerReference": null,
+                "ipAddress": "192.0.2.10",
+                "completed": true,
+                "changed": 1797066431982,
+                "changedInSeconds": 1797066431,
+                "language": "en",
+                "live": false,
+                "currency": "USD",
+                "payoutCurrency": "USD",
+                "invoiceUrl": "https://kernfield.test.onfastspring.com/popup-kernfield/account/order/KER261212-4410-62193/invoice",
+                "account": "KFacct5Hn8Qw2Zr7Ty4Ue1",
+                "total": 149.04,
+                "totalDisplay": "$149.04",
+                "totalInPayoutCurrency": 149.04,
+                "tax": 11.04,
+                "taxDisplay": "$11.04",
+                "taxInPayoutCurrency": 11.04,
+                "subtotal": 138.0,
+                "subtotalDisplay": "$138.00",
+                "discount": 0.0,
+                "discountDisplay": "$0.00",
+                "discountWithTax": 0.0,
+                "payment": {
+                    "type": "test",
+                    "cardEnding": "4242"
+                },
+                "customer": {
+                    "first": "Test",
+                    "last": "Customer 1",
+                    "email": "customer1@kernfield.test",
+                    "company": null,
+                    "phone": null,
+                    "subscribed": false
+                },
+                "address": {
+                    "addressLine1": "1 Test Street",
+                    "city": "Testville",
+                    "regionCode": "CA",
+                    "postalCode": "94016",
+                    "country": "US"
+                },
+                "tags": {
+                    "wc_order_id": "{{order_id}}",
+                    "wc_order_key": "{{order_key}}",
+                    "wc_site": "kernfield.test"
+                },
+                "notes": [],
+                "items": [
+                    {
+                        "product": "font-licence",
+                        "quantity": 1,
+                        "display": "Orlen Sans – Desktop licence",
+                        "sku": null,
+                        "subtotal": 49.0,
+                        "subtotalDisplay": "$49.00",
+                        "discount": 0.0,
+                        "attributes": {
+                            "wc_order_id": "{{order_id}}",
+                            "wc_order_key": "{{order_key}}",
+                            "wc_item_id": "{{item_1}}"
+                        }
+                    },
+                    {
+                        "product": "font-licence",
+                        "quantity": 1,
+                        "display": "Tessary Serif – Web licence",
+                        "sku": null,
+                        "subtotal": 89.0,
+                        "subtotalDisplay": "$89.00",
+                        "discount": 0.0,
+                        "attributes": {
+                            "wc_order_id": "{{order_id}}",
+                            "wc_order_key": "{{order_key}}",
+                            "wc_item_id": "{{item_2}}"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}
