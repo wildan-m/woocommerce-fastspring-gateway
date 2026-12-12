@@ -72,7 +72,7 @@ update_option(
 	'woocommerce_fastspring_settings',
 	array(
 		'enabled'         => 'yes',
-		'title'           => 'Card, PayPal and more',
+		'title'           => 'Card and other payment methods',
 		'description'     => 'Pay in a secure FastSpring window without leaving this page.',
 		'testmode'        => 'yes',
 		'storefront'      => 'kernfield.onfastspring.com/popup-kernfield',
@@ -245,7 +245,7 @@ function kernfield_pending_order( int $customer_id, array $billing, array $varia
 	}
 	$order->set_address( $billing, 'billing' );
 	$order->set_payment_method( 'fastspring' );
-	$order->set_payment_method_title( 'Card, PayPal and more' );
+	$order->set_payment_method_title( 'Card and other payment methods' );
 	$order->set_customer_ip_address( '192.0.2.10' );
 	$order->set_customer_user_agent( 'Mozilla/5.0 (Kernfield test browser)' );
 	$order->calculate_totals( false );

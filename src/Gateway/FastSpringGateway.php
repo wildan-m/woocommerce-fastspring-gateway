@@ -62,7 +62,7 @@ class FastSpringGateway extends WC_Payment_Gateway {
 				'title'       => __( 'Title', 'woocommerce-fastspring-gateway' ),
 				'type'        => 'text',
 				'description' => __( 'Payment method name shown at checkout.', 'woocommerce-fastspring-gateway' ),
-				'default'     => __( 'Card, PayPal and more', 'woocommerce-fastspring-gateway' ),
+				'default'     => __( 'Card and other payment methods', 'woocommerce-fastspring-gateway' ),
 				'desc_tip'    => true,
 			),
 			'description'     => array(

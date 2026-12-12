@@ -62,7 +62,7 @@ final class PaymentMethod extends AbstractPaymentMethodType {
 	 */
 	public function get_payment_method_data(): array {
 		return array(
-			'title'       => (string) ( $this->settings['title'] ?? __( 'Card, PayPal and more', 'woocommerce-fastspring-gateway' ) ),
+			'title'       => (string) ( $this->settings['title'] ?? __( 'Card and other payment methods', 'woocommerce-fastspring-gateway' ) ),
 			'description' => (string) ( $this->settings['description'] ?? '' ),
 			'taxNote'     => Plugin::tax_note(),
 			'supports'    => $this->get_supported_features(),

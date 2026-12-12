@@ -228,7 +228,7 @@ class WC_Order {
 
 	public string $payment_method = 'fastspring';
 
-	public string $payment_method_title = 'Card, PayPal and more';
+	public string $payment_method_title = 'Card and other payment methods';
 
 	public string $transaction_id = '';
 

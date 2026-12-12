@@ -356,9 +356,9 @@ check( 'Settings page renders the gateway form', str_contains( $settings_page['b
 check( 'Settings page shows the webhook URL', str_contains( $settings_page['body'], '/wp-json/wc-fastspring/v1/webhook' ) );
 $form = form_fields( $settings_page['body'], 'mainform' );
 
-$saved = $admin->post_form( $settings_url, with_values( $form, array( 'woocommerce_fastspring_title' => 'Card, PayPal or Apple Pay', 'save' => 'Save changes' ) ) );
+$saved = $admin->post_form( $settings_url, with_values( $form, array( 'woocommerce_fastspring_title' => 'Pay securely with FastSpring', 'save' => 'Save changes' ) ) );
 check( 'Settings save', str_contains( $saved['body'], 'Your settings have been saved' ) && ! str_contains( $saved['body'], 'id="message" class="error' ), snippet( $saved ) );
-check( 'Saved title is used by the gateway', 'Card, PayPal or Apple Pay' === ( rest( 'GET', '/wc/v3/payment_gateways/fastspring' )['title'] ?? '' ) );
+check( 'Saved title is used by the gateway', 'Pay securely with FastSpring' === ( rest( 'GET', '/wc/v3/payment_gateways/fastspring' )['title'] ?? '' ) );
 
 $invalid = $admin->post_form( $settings_url, with_values( $form, array( 'woocommerce_fastspring_storefront' => 'kernfield.onfastspring.com', 'save' => 'Save changes' ) ) );
 check( 'Invalid storefront is reported', str_contains( $invalid['body'], 'The popup storefront should look like' ), snippet( $invalid ) );
