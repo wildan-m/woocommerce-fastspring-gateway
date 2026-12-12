@@ -22,7 +22,11 @@
 		return;
 	}
 
-	var settings = settingsStore.getSetting( 'fastspring_data', {} );
+	// Payment method data sits in wcSettings.paymentMethodData; older WooCommerce
+	// versions only offer it through getSetting( '<name>_data' ).
+	var settings = typeof settingsStore.getPaymentMethodData === 'function'
+		? settingsStore.getPaymentMethodData( 'fastspring', {} )
+		: settingsStore.getSetting( 'fastspring_data', {} );
 	var decode = wp.htmlEntities && wp.htmlEntities.decodeEntities ? wp.htmlEntities.decodeEntities : String;
 	var el = element.createElement;
 	var title = decode( settings.title || 'FastSpring' );
