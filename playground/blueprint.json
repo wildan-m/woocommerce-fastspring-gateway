@@ -1,0 +1,53 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"landingPage": "/wp-admin/admin.php?page=wc-settings&tab=checkout&section=fastspring",
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": "/seed/debug.log",
+				"WP_DEBUG_DISPLAY": false,
+				"WP_ENVIRONMENT_TYPE": "local"
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Kernfield Type Foundry",
+				"blogdescription": "Retail and web font licences",
+				"timezone_string": "UTC",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "woocommerce-fastspring-gateway/woocommerce-fastspring-gateway.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require '/seed/seed.php';"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /seed/cli-replay.php"
+		}
+	]
+}
