@@ -193,6 +193,12 @@ $kf_classic_page = wp_insert_post(
 	)
 );
 
+// WordPress installs a placeholder page that would otherwise sit in the theme's navigation.
+$kf_placeholder_page = get_page_by_path( 'sample-page' );
+if ( $kf_placeholder_page instanceof WP_Post ) {
+	wp_trash_post( $kf_placeholder_page->ID );
+}
+
 $kf_customer_id = wp_insert_user(
 	array(
 		'user_login'   => 'customer1',
