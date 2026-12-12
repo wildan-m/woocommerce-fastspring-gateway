@@ -1,9 +1,5 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
-	"preferredVersions": {
-		"php": "8.3",
-		"wp": "latest"
-	},
 	"features": {
 		"networking": true
 	},
@@ -40,6 +36,10 @@
 		{
 			"step": "activatePlugin",
 			"pluginPath": "woocommerce-fastspring-gateway/woocommerce-fastspring-gateway.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require '/seed/storage.php';"
 		},
 		{
 			"step": "runPHP",

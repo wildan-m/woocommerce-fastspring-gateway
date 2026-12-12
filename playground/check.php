@@ -451,7 +451,9 @@ check( 'Coupon applies to the cart', 200 === $coupon['status'] && '16830' === (s
 
 $page = $shopper->request( 'GET', '/checkout/' );
 check( 'Checkout block loads the FastSpring payment method script', str_contains( $page['body'], 'assets/js/blocks.js' ), snippet( $page ) );
-check( 'Checkout block receives the payment method data', str_contains( $page['body'], 'fastspring_data' ) && str_contains( $page['body'], 'calculated in the secure FastSpring checkout' ) );
+// Block settings are printed URL-encoded inside the wcSettings script.
+$settings = rawurldecode( $page['body'] );
+check( 'Checkout block receives the payment method data', str_contains( $settings, '"paymentMethodData":{"fastspring":{' ) && str_contains( $settings, 'calculated in the secure FastSpring checkout' ) );
 
 $api_before = count( api_log() );
 $address    = array(

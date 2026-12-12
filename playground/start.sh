@@ -5,6 +5,7 @@
 #   ./playground/start.sh                       serves http://127.0.0.1:9420
 #   PORT=9500 ./playground/start.sh             another port
 #   PHP_VERSION=8.1 ./playground/start.sh       another PHP version (default 8.3)
+#   HPOS=no ./playground/start.sh               posts order storage (default HPOS)
 #
 # Needs Node.js 24.18+ (WordPress Playground CLI), Composer, git and an internet
 # connection (WordPress and WooCommerce are downloaded on start). The site lives in
@@ -37,16 +38,17 @@ composer install --no-dev --optimize-autoloader --no-interaction --quiet --worki
 
 cp -R "$repo/playground/." "$seed/"
 cp "$repo"/tests/fixtures/*.json "$seed/fixtures/"
-random() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1"; }
-password="${FSG_ADMIN_PASSWORD:-$(random 18)}"
-secret="${FSG_WEBHOOK_SECRET:-$(random 32)}"
+random() { php -r 'echo bin2hex(random_bytes((int) $argv[1]));' "$1"; }
+password="${FSG_ADMIN_PASSWORD:-$(random 9)}"
+secret="${FSG_WEBHOOK_SECRET:-$(random 16)}"
 printf '%s' "$password" >"$seed/admin-password"
 printf '%s' "$secret" >"$seed/webhook-secret"
+printf '%s' "${HPOS:-yes}" >"$seed/hpos"
 
-echo "Seeding Kernfield Type Foundry on http://127.0.0.1:$port with PHP $php_version (first start takes a few minutes)."
+echo "Seeding Kernfield Type Foundry on http://127.0.0.1:$port with PHP $php_version, HPOS ${HPOS:-yes} (first start takes a few minutes)."
 echo "Sign in at http://127.0.0.1:$port/wp-login.php as admin or customer1 with password: $password"
 echo "Webhook HMAC secret: $secret"
-echo "When the server prints \"Ready!\", run: php playground/check.php"
+echo "When the server is ready, run: php playground/check.php"
 
 exec npx -y @wp-playground/cli@latest server \
 	--php="$php_version" \

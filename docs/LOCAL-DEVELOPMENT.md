@@ -25,7 +25,8 @@ start).
    ./playground/start.sh
    ```
 
-   `PORT` changes the port (default 9420) and `PHP_VERSION` the PHP version (default 8.3).
+   `PORT` changes the port (default 9420), `PHP_VERSION` the PHP version (default 8.3), and
+   `HPOS=no` keeps orders in posts storage instead of HPOS.
    The script prints the password and webhook secret it seeded. Set `FSG_ADMIN_PASSWORD` and
    `FSG_WEBHOOK_SECRET` to choose them.
 3. In another terminal, run the checks:

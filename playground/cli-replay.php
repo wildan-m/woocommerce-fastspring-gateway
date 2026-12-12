@@ -8,10 +8,10 @@
  * signing and the endpoint are the same as over HTTP. The output is kept in
  * /seed/cli-replay.txt for the check script.
  *
+ * wp eval-file evaluates the file body, so it cannot declare strict_types.
+ *
  * @package Kernfield\FastSpringGateway
  */
-
-declare( strict_types=1 );
 
 $kf_state = json_decode( (string) file_get_contents( '/seed/state.json' ), true );
 $kf_order = is_array( $kf_state ) ? (int) ( $kf_state['orders']['cli']['id'] ?? 0 ) : 0;

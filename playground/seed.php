@@ -135,7 +135,9 @@ function kernfield_font_family( string $family, string $slug, array $prices ): a
 
 	$ids = array();
 	foreach ( array( 'desktop' => 'Desktop licence', 'web' => 'Web licence' ) as $key => $licence ) {
+		// WooCommerce generates download ids only for downloads passed as arrays.
 		$download = new WC_Product_Download();
+		$download->set_id( wp_generate_uuid4() );
 		$download->set_name( $family . ' ' . $licence . ' (OTF and WOFF2)' );
 		$download->set_file( kernfield_font_zip( $slug . '-' . $key, $family, $licence ) );
 
