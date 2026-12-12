@@ -1,0 +1,38 @@
+{
+    "name": "kernfield/woocommerce-fastspring-gateway",
+    "description": "WooCommerce payment gateway for FastSpring: on-site popup checkout for the whole cart, signed webhooks that pay the order and record refunds, and reconciliation through the FastSpring API.",
+    "type": "wordpress-plugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "mockery/mockery": "^1.6",
+        "php-stubs/woocommerce-stubs": "^11.3",
+        "php-stubs/wp-cli-stubs": "^2.11",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kernfield\\FastSpringGateway\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kernfield\\FastSpringGateway\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": false
+        }
+    }
+}
